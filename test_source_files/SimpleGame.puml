@@ -1,0 +1,61 @@
+@startuml
+
+'Patterns:
+'Record observes a Game
+'Ability decorates a Player
+'SwingAdapter adapts JFrame to MyUI
+'Players have Attack strategies
+'Characters have a takeTurn() template method
+
+'Principle Violations:
+'Some principle violations are not visible in the design
+'BigEnemy violates Composition over Inheritance
+'
+
+class Game {
+    +addRecord(record: Record)
+    +notify(outcome: boolean)
+}
+abstract class Character {
+    +{static}takeTurn()
+    #{abstract}move()
+    #{abstract}attack()
+}
+abstract class Player {
+    +addAttack(new: Attack)
+}
+interface Attack {
+    +validMove(old: Position, new: Position)
+}
+abstract class Ability {
+    -core: Player
+}
+interface Record {
+    +record()
+}
+interface MyUI {
+    +draw()
+}
+
+Game -->"*" Character
+Game -->"*" Record
+Game --> MyUI
+
+Player --|> Character
+Player -->"*" Attack
+
+Character --> Position
+
+Ability --> Player
+Ability --|> Player
+
+WinRecord ..|> Record
+
+Enemy --|> Character
+
+BigEnemy --|> Enemy
+
+SwingAdapter ..|> MyUI
+SwingAdapter --> JFrame
+
+@enduml
